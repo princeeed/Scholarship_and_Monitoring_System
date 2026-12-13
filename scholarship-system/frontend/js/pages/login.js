@@ -45,6 +45,24 @@ async function submitRegister(event) {
     }
 
     const data = Object.fromEntries(new FormData($("registerForm")));
+    data.last_name = (data.last_name || "").trim();
+    data.first_name = (data.first_name || "").trim();
+    data.middle_name = (data.middle_name || "").trim() || null;
+    data.course_id = Number(data.course_id);
+    data.year_level = Number(data.year_level);
+
+    try {
+        await authApi.register(data);
+        $("registerForm").reset();
+        showLogin();
+        notify("Account created. You can sign in now.");
+    } catch (error) {
+        if (!(error instanceof ApiError)) throw error;
+        $("registerError").textContent = error.message;
+    }
+}
+
+    const data = Object.fromEntries(new FormData($("registerForm")));
     data.course_id = Number(data.course_id);
     data.year_level = Number(data.year_level);
 
